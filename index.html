@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Duniya – Search Anything, In Any Language</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07070f;--surface:#0f0f1e;--card:#141428;--border:#1e1e38;
+  --accent:#7c5cfc;--accent2:#00e5ff;--accent3:#ff6b6b;--green:#00e676;--orange:#ff9800;
+  --text:#f0f0f8;--muted:#6868a0;--glow:rgba(124,92,252,0.2);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden;}
+.bg-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);animation:orbFloat 8s ease-in-out infinite;}
+.orb1{width:400px;height:400px;background:rgba(124,92,252,0.07);top:-100px;left:-100px;}
+.orb2{width:300px;height:300px;background:rgba(0,229,255,0.05);top:30%;right:-50px;animation-delay:3s;}
+.orb3{width:350px;height:350px;background:rgba(255,107,107,0.04);bottom:-50px;left:30%;animation-delay:6s;}
+@keyframes orbFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-30px);}}
+nav{position:sticky;top:0;z-index:200;background:rgba(7,7,15,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);padding:14px 4%;}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1200px;margin:0 auto;}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.lang-sel{background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:8px;font-size:0.78rem;cursor:pointer;font-family:'DM Sans',sans-serif;outline:none;}
+.ticker{background:linear-gradient(90deg,rgba(124,92,252,0.12),rgba(0,229,255,0.08),rgba(124,92,252,0.12));border-bottom:1px solid var(--border);padding:8px 0;overflow:hidden;}
+.ticker-inner{display:flex;gap:48px;animation:ticker 30s linear infinite;white-space:nowrap;}
+.ticker-item{display:inline-flex;align-items:center;gap:8px;font-size:0.78rem;color:var(--muted);}
+.ticker-item a{color:var(--accent2);text-decoration:none;font-weight:600;}
+.ticker-badge{font-size:0.65rem;background:rgba(0,230,118,0.15);color:var(--green);padding:2px 7px;border-radius:100px;font-weight:700;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.hero{position:relative;z-index:1;text-align:center;padding:70px 4% 50px;max-width:860px;margin:0 auto;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,230,118,0.08);border:1px solid rgba(0,230,118,0.2);padding:6px 16px;border-radius:100px;font-size:0.78rem;color:var(--green);margin-bottom:24px;}
+.hero-badge span{width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(1.8);}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,5vw,3.8rem);font-weight:800;line-height:1.1;margin-bottom:14px;}
+.hero h1 em{font-style:normal;font-family:'Instrument Serif',serif;background:linear-gradient(135deg,var(--accent2),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{color:var(--muted);font-size:1rem;line-height:1.7;margin-bottom:40px;}
+.search-container{max-width:720px;margin:0 auto 28px;}
+.search-box-wrap{position:relative;background:var(--card);border:2px solid var(--border);border-radius:24px;overflow:hidden;transition:border 0.3s;box-shadow:0 8px 40px rgba(0,0,0,0.3);}
+.search-box-wrap:focus-within{border-color:var(--accent);box-shadow:0 8px 40px rgba(124,92,252,0.15);}
+.search-input{width:100%;background:transparent;border:none;padding:20px 170px 20px 24px;color:var(--text);font-size:1rem;font-family:'DM Sans',sans-serif;outline:none;resize:none;min-height:64px;line-height:1.5;}
+.search-input::placeholder{color:var(--muted);}
+.search-actions{position:absolute;right:12px;top:50%;transform:translateY(-50%);display:flex;gap:8px;align-items:center;}
+.search-btn{background:linear-gradient(135deg,var(--accent),#5535d4);color:#fff;border:none;padding:10px 22px;border-radius:14px;font-weight:700;font-size:0.9rem;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;display:flex;align-items:center;gap:6px;box-shadow:0 4px 20px var(--glow);}
+.search-btn:hover{transform:translateY(-1px);}
+.search-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none;}
+.lang-section{max-width:720px;margin:0 auto 16px;}
+.lang-label{font-size:0.75rem;color:var(--muted);margin-bottom:10px;}
+.pills-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;}
+.pill{padding:5px 13px;border-radius:100px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:0.75rem;cursor:pointer;transition:all 0.2s;font-weight:500;user-select:none;}
+.pill:hover,.pill.active{border-color:var(--accent);color:var(--accent);background:rgba(124,92,252,0.1);}
+.pill.accent-active{border-color:var(--accent2);color:var(--accent2);background:rgba(0,229,255,0.08);}
+.topics-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:40px;max-width:720px;margin-left:auto;margin-right:auto;}
+.topic{padding:7px 16px;border-radius:100px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-size:0.78rem;cursor:pointer;transition:all 0.2s;}
+.topic:hover{border-color:var(--accent2);color:var(--text);}
+.stats-bar{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 4%;}
+.stats-inner{display:flex;justify-content:center;gap:48px;max-width:900px;margin:0 auto;flex-wrap:wrap;}
+.stat{text-align:center;}
+.stat-n{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--accent);}
+.stat-l{font-size:0.72rem;color:var(--muted);margin-top:2px;}
+.main-layout{display:grid;grid-template-columns:1fr 300px;gap:28px;max-width:1100px;margin:0 auto;padding:40px 4%;position:relative;z-index:1;}
+@media(max-width:900px){.main-layout{grid-template-columns:1fr;}}
+.result-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:28px;margin-bottom:20px;animation:fadeUp 0.4s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.rc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px;}
+.rc-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.rc-lang-tag{font-size:0.72rem;background:rgba(124,92,252,0.15);color:var(--accent);padding:4px 12px;border-radius:100px;font-weight:600;}
+.rc-query{font-size:0.75rem;color:var(--muted);font-style:italic;}
+.rc-actions{display:flex;gap:8px;}
+.rc-btn{background:var(--surface);border:1px solid var(--border);color:var(--muted);padding:6px 12px;border-radius:8px;font-size:0.72rem;cursor:pointer;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+.rc-btn:hover{border-color:var(--accent);color:var(--accent);}
+.rc-text{color:var(--text);line-height:1.8;font-size:0.93rem;white-space:pre-wrap;}
+.loading-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:40px;text-align:center;margin-bottom:20px;}
+.dots{display:flex;justify-content:center;gap:8px;margin-bottom:16px;}
+.dot{width:10px;height:10px;border-radius:50%;animation:bounce 1.2s infinite;}
+.dot:nth-child(1){background:var(--accent);}
+.dot:nth-child(2){background:var(--accent2);animation-delay:0.2s;}
+.dot:nth-child(3){background:var(--accent3);animation-delay:0.4s;}
+@keyframes bounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.loading-text{color:var(--muted);font-size:0.88rem;line-height:1.6;}
+.translate-row{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:20px;}
+.tr-label{font-size:0.75rem;color:var(--muted);margin-bottom:10px;}
+.sidebar-sticky{position:sticky;top:80px;}
+.sidebar-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;margin-bottom:16px;}
+.sb-title{font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;margin-bottom:14px;display:flex;align-items:center;gap:6px;}
+.sb-title span{font-size:0.65rem;background:rgba(255,152,0,0.15);color:var(--orange);padding:2px 8px;border-radius:100px;font-weight:600;}
+.aff-item{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;text-decoration:none;transition:all 0.2s;margin-bottom:8px;border:1px solid transparent;}
+.aff-item:hover{background:var(--surface);border-color:var(--border);}
+.aff-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.aff-name{font-family:'Syne',sans-serif;font-weight:700;font-size:0.82rem;color:var(--text);}
+.aff-earn{font-size:0.68rem;color:var(--green);font-weight:600;margin-top:2px;}
+.aff-desc{font-size:0.7rem;color:var(--muted);margin-top:1px;}
+.trending-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:opacity 0.2s;}
+.trending-item:last-child{border-bottom:none;}
+.trending-item:hover{opacity:0.75;}
+.tr-num{font-family:'Syne',sans-serif;font-weight:800;font-size:0.9rem;color:var(--accent);width:20px;}
+.tr-q{font-size:0.8rem;color:var(--text);line-height:1.4;}
+.welcome-card{background:linear-gradient(135deg,rgba(124,92,252,0.1),rgba(0,229,255,0.05));border:1px solid rgba(124,92,252,0.2);border-radius:20px;padding:32px;text-align:center;margin-bottom:20px;}
+.wc-emoji{font-size:2.5rem;margin-bottom:12px;}
+.wc-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;margin-bottom:8px;}
+.wc-sub{color:var(--muted);font-size:0.85rem;line-height:1.6;}
+
+/* ERROR STYLES */
+.error-card{background:rgba(255,107,107,0.07);border:1px solid rgba(255,107,107,0.25);border-radius:20px;padding:28px;text-align:center;margin-bottom:20px;}
+.error-icon{font-size:2.5rem;margin-bottom:12px;}
+.error-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;color:var(--accent3);margin-bottom:8px;}
+.error-msg{color:var(--muted);font-size:0.85rem;line-height:1.6;margin-bottom:16px;}
+.retry-btn{background:linear-gradient(135deg,var(--accent),#5535d4);color:#fff;border:none;padding:10px 24px;border-radius:12px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all 0.2s;}
+.retry-btn:hover{transform:translateY(-1px);}
+
+footer{background:var(--surface);border-top:1px solid var(--border);padding:40px 4%;text-align:center;position:relative;z-index:1;}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:900px;margin:0 auto 32px;text-align:left;}
+@media(max-width:700px){.footer-grid{grid-template-columns:1fr 1fr;}}
+.footer-col h4{font-family:'Syne',sans-serif;font-weight:700;font-size:0.85rem;margin-bottom:12px;}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:8px;}
+.footer-col ul li a{color:var(--muted);text-decoration:none;font-size:0.82rem;transition:color 0.2s;}
+.footer-col ul li a:hover{color:var(--text);}
+.footer-bottom{color:var(--muted);font-size:0.78rem;border-top:1px solid var(--border);padding-top:24px;margin-top:24px;}
+.footer-bottom a{color:var(--accent);text-decoration:none;}
+@media(max-width:600px){
+  .search-input{padding:16px;}
+  .search-actions{position:static;transform:none;padding:0 12px 12px;}
+  .search-btn{width:100%;justify-content:center;}
+  .hero{padding:40px 4% 30px;}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+</div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">🌍 AI Duniya</div>
+    <select class="lang-sel" id="uiLangSel" onchange="updatePlaceholder()">
+      <option value="hi">🇮🇳 हिंदी</option>
+      <option value="en" selected>🇬🇧 English</option>
+      <option value="ur">🇵🇰 اردو</option>
+      <option value="pa">🇮🇳 ਪੰਜਾਬੀ</option>
+      <option value="ar">🇸🇦 عربي</option>
+      <option value="de">🇩🇪 Deutsch</option>
+      <option value="es">🇪🇸 Español</option>
+      <option value="pt">🇧🇷 Português</option>
+      <option value="it">🇮🇹 Italiano</option>
+      <option value="ta">🇮🇳 Tamil</option>
+      <option value="fr">🇫🇷 Français</option>
+      <option value="ja">🇯🇵 日本語</option>
+      <option value="zh">🇨🇳 中文</option>
+      <option value="ru">🇷🇺 Русский</option>
+      <option value="ko">🇰🇷 한국어</option>
+    </select>
+  </div>
+</nav>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">🌐 <a href="https://hostinger.in/affiliates" target="_blank">Hostinger</a> — Best Hosting India <span class="ticker-badge">₹3000–5000/referral</span></span>
+    <span class="ticker-item">✍️ <a href="https://jasper.ai" target="_blank">Jasper AI</a> — Write 10x Faster <span class="ticker-badge">30% Commission</span></span>
+    <span class="ticker-item">🎨 <a href="https://canva.com/affiliates" target="_blank">Canva Pro</a> — Design Anything <span class="ticker-badge">80% first month</span></span>
+    <span class="ticker-item">🤖 <a href="https://openai.com" target="_blank">ChatGPT Plus</a> — Best AI Tool 2026</span>
+    <span class="ticker-item">🎵 <a href="https://elevenlabs.io/affiliate" target="_blank">ElevenLabs</a> — Hindi Voice AI <span class="ticker-badge">22% Recurring</span></span>
+    <span class="ticker-item">🌐 <a href="https://hostinger.in/affiliates" target="_blank">Hostinger</a> — Best Hosting India <span class="ticker-badge">₹3000–5000/referral</span></span>
+    <span class="ticker-item">✍️ <a href="https://jasper.ai" target="_blank">Jasper AI</a> — Write 10x Faster <span class="ticker-badge">30% Commission</span></span>
+    <span class="ticker-item">🎨 <a href="https://canva.com/affiliates" target="_blank">Canva Pro</a> — Design Anything <span class="ticker-badge">80% first month</span></span>
+    <span class="ticker-item">🤖 <a href="https://openai.com" target="_blank">ChatGPT Plus</a> — Best AI Tool 2026</span>
+    <span class="ticker-item">🎵 <a href="https://elevenlabs.io/affiliate" target="_blank">ElevenLabs</a> — Hindi Voice AI <span class="ticker-badge">22% Recurring</span></span>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-badge"><span></span>🌍 16 Languages • 5 English Accents • AI Powered</div>
+  <h1>Search <em>Anything</em><br>In Any Language</h1>
+  <p class="hero-sub">Google ki tarah — kuch bhi poochho, kisi bhi bhasha mein. Instant AI answers, bilkul free!</p>
+
+  <div class="search-container">
+    <div class="search-box-wrap">
+      <textarea class="search-input" id="mainInput" placeholder="Kuch bhi poochho... Ask anything in any language..." rows="1" oninput="autoResize(this)" onkeydown="handleKey(event)"></textarea>
+      <div class="search-actions">
+        <button class="search-btn" id="mainSearchBtn" onclick="doSearch()">
+          <span id="btnIcon">🔍</span><span id="btnText">Search</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="lang-section">
+    <div class="lang-label">🌍 Response Language</div>
+    <div class="pills-row" id="langPills">
+      <span class="pill active" data-lang="Respond in Hindi (हिंदी). Use simple, friendly Hindi.">🇮🇳 Hindi</span>
+      <span class="pill" data-lang="Respond in English.">🇬🇧 English</span>
+      <span class="pill" data-lang="Respond in Urdu (اردو).">🇵🇰 Urdu</span>
+      <span class="pill" data-lang="Respond in Punjabi (ਪੰਜਾਬੀ).">🇮🇳 Punjabi</span>
+      <span class="pill" data-lang="Respond in Arabic (العربية).">🇸🇦 Arabic</span>
+      <span class="pill" data-lang="Respond in German (Deutsch).">🇩🇪 German</span>
+      <span class="pill" data-lang="Respond in Spanish (Español).">🇪🇸 Spanish</span>
+      <span class="pill" data-lang="Respond in Portuguese (Português).">🇧🇷 Portuguese</span>
+      <span class="pill" data-lang="Respond in Italian (Italiano).">🇮🇹 Italian</span>
+      <span class="pill" data-lang="Respond in Tamil (தமிழ்).">🇮🇳 Tamil</span>
+      <span class="pill" data-lang="Respond in Telugu (తెలుగు).">🇮🇳 Telugu</span>
+      <span class="pill" data-lang="Respond in French (Français).">🇫🇷 French</span>
+      <span class="pill" data-lang="Respond in Japanese (日本語).">🇯🇵 Japanese</span>
+      <span class="pill" data-lang="Respond in Chinese (中文).">🇨🇳 Chinese</span>
+      <span class="pill" data-lang="Respond in Russian (Русский).">🇷🇺 Russian</span>
+      <span class="pill" data-lang="Respond in Korean (한국어).">🇰🇷 Korean</span>
+    </div>
+    <div class="lang-label">🎙️ English Accent</div>
+    <div class="pills-row" id="accentPills">
+      <span class="pill accent-active" data-accent="Use Indian English style.">🇮🇳 Indian</span>
+      <span class="pill" data-accent="Use British English style (UK).">🇬🇧 British</span>
+      <span class="pill" data-accent="Use American English style (US).">🇺🇸 American</span>
+      <span class="pill" data-accent="Use Australian English style.">🇦🇺 Australian</span>
+      <span class="pill" data-accent="Use Canadian English style.">🇨🇦 Canadian</span>
+    </div>
+  </div>
+
+  <div class="topics-row">
+    <span class="topic" onclick="qs('AI tools se paise kaise kamaayein 2026 mein?')">💰 AI Se Earning</span>
+    <span class="topic" onclick="qs('Best AI tools 2026 konse hain?')">🤖 Best AI Tools</span>
+    <span class="topic" onclick="qs('Blog kaise shuru karein aur paise kamaayein?')">📝 Blogging</span>
+    <span class="topic" onclick="qs('Affiliate marketing kya hai aur kaise karein?')">🔗 Affiliate</span>
+    <span class="topic" onclick="qs('ChatGPT kya hai aur kaise use karein?')">💬 ChatGPT</span>
+    <span class="topic" onclick="qs('Instagram se paise kaise kamaayein?')">📱 Instagram</span>
+    <span class="topic" onclick="qs('Web hosting kya hoti hai?')">🌐 Hosting</span>
+    <span class="topic" onclick="qs('Midjourney AI se images kaise banayein?')">🎨 Image AI</span>
+    <span class="topic" onclick="qs('Ghar se kaam karke online paise kaise kamaayein?')">🏠 Work From Home</span>
+    <span class="topic" onclick="qs('YouTube channel kaise shuru karein?')">▶️ YouTube</span>
+  </div>
+</div>
+
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-n">16</div><div class="stat-l">Languages</div></div>
+    <div class="stat"><div class="stat-n">5</div><div class="stat-l">English Accents</div></div>
+    <div class="stat"><div class="stat-n">263Cr+</div><div class="stat-l">Global Reach</div></div>
+    <div class="stat"><div class="stat-n">∞</div><div class="stat-l">Questions</div></div>
+    <div class="stat"><div class="stat-n">Free</div><div class="stat-l">Forever</div></div>
+  </div>
+</div>
+
+<div class="main-layout">
+  <div class="results-col" id="resultsCol">
+    <div class="welcome-card">
+      <div class="wc-emoji">🌍</div>
+      <div class="wc-title">AI Duniya mein Aapka Swagat Hai!</div>
+      <div class="wc-sub">Upar search karo — koi bhi sawaal, kisi bhi bhasha mein.<br>AI instantly jawab dega, bilkul free! 🚀</div>
+    </div>
+  </div>
+
+  <div class="sidebar-col">
+    <div class="sidebar-sticky">
+      <div class="sidebar-card">
+        <div class="sb-title">💰 Earn With Us <span>Affiliate</span></div>
+        <a class="aff-item" href="https://hostinger.in/affiliates" target="_blank">
+          <div class="aff-icon" style="background:rgba(124,92,252,0.12);">🌐</div>
+          <div><div class="aff-name">Hostinger</div><div class="aff-desc">Best web hosting</div><div class="aff-earn">💰 ₹3,000–5,000/sale</div></div>
+        </a>
+        <a class="aff-item" href="https://jasper.ai/affiliate" target="_blank">
+          <div class="aff-icon" style="background:rgba(0,229,255,0.1);">✍️</div>
+          <div><div class="aff-name">Jasper AI</div><div class="aff-desc">AI writing tool</div><div class="aff-earn">💰 30% recurring</div></div>
+        </a>
+        <a class="aff-item" href="https://elevenlabs.io/affiliate" target="_blank">
+          <div class="aff-icon" style="background:rgba(255,107,107,0.1);">🎵</div>
+          <div><div class="aff-name">ElevenLabs</div><div class="aff-desc">Voice AI tool</div><div class="aff-earn">💰 22% recurring</div></div>
+        </a>
+        <a class="aff-item" href="https://canva.com/affiliates" target="_blank">
+          <div class="aff-icon" style="background:rgba(0,230,118,0.1);">🎨</div>
+          <div><div class="aff-name">Canva Pro</div><div class="aff-desc">Design tool</div><div class="aff-earn">💰 80% first month</div></div>
+        </a>
+      </div>
+
+      <div class="sidebar-card">
+        <div class="sb-title">🔥 Trending</div>
+        <div class="trending-item" onclick="qs('ChatGPT se freelancing kaise karein?')">
+          <div class="tr-num">1</div><div class="tr-q">ChatGPT se freelancing</div>
+        </div>
+        <div class="trending-item" onclick="qs('Best AI image generator 2026')">
+          <div class="tr-num">2</div><div class="tr-q">Best AI image generator</div>
+        </div>
+        <div class="trending-item" onclick="qs('Passive income ideas online India')">
+          <div class="tr-num">3</div><div class="tr-q">Passive income ideas India</div>
+        </div>
+        <div class="trending-item" onclick="qs('How to make YouTube videos with AI?')">
+          <div class="tr-num">4</div><div class="tr-q">YouTube videos with AI</div>
+        </div>
+        <div class="trending-item" onclick="qs('Hostinger vs GoDaddy comparison')">
+          <div class="tr-num">5</div><div class="tr-q">Hostinger vs GoDaddy</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <h4>🌍 AI Duniya</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="https://official-aiduniya.netlify.app">Main Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>🤖 AI Tools</h4>
+      <ul>
+        <li><a href="https://openai.com" target="_blank">ChatGPT</a></li>
+        <li><a href="https://midjourney.com" target="_blank">Midjourney</a></li>
+        <li><a href="https://jasper.ai" target="_blank">Jasper AI</a></li>
+        <li><a href="https://elevenlabs.io" target="_blank">ElevenLabs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>💰 Earn</h4>
+      <ul>
+        <li><a href="https://hostinger.in/affiliates" target="_blank">Hostinger</a></li>
+        <li><a href="https://jasper.ai/affiliate" target="_blank">Jasper</a></li>
+        <li><a href="https://canva.com/affiliates" target="_blank">Canva</a></li>
+        <li><a href="https://elevenlabs.io/affiliate" target="_blank">ElevenLabs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>🌍 Languages</h4>
+      <ul>
+        <li><a href="#">Hindi • English • Urdu</a></li>
+        <li><a href="#">Arabic • Punjabi • Tamil</a></li>
+        <li><a href="#">German • Spanish • French</a></li>
+        <li><a href="#">Japanese • Chinese • Korean</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 AI Duniya — Powered by Claude AI 🤖 | Made with ❤️ in India 🇮🇳</p>
+    <p style="margin-top:6px;"><a href="#">Privacy</a> • <a href="#">Terms</a></p>
+  </div>
+</footer>
+
+<script>
+let activeLang = 'Respond in Hindi (हिंदी). Use simple, friendly Hindi.';
+let activeAccent = 'Use Indian English style.';
+let isLoading = false;
+let lastQuery = '';
+
+document.querySelectorAll('#langPills .pill').forEach(p => {
+  p.addEventListener('click', function() {
+    document.querySelectorAll('#langPills .pill').forEach(x => x.classList.remove('active'));
+    this.classList.add('active');
+    activeLang = this.dataset.lang;
+  });
+});
+
+document.querySelectorAll('#accentPills .pill').forEach(p => {
+  p.addEventListener('click', function() {
+    document.querySelectorAll('#accentPills .pill').forEach(x => x.classList.remove('accent-active'));
+    this.classList.add('accent-active');
+    activeAccent = this.dataset.accent;
+  });
+});
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 200) + 'px';
+}
+
+function handleKey(e) {
+  if(e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); doSearch(); }
+}
+
+function qs(q) {
+  document.getElementById('mainInput').value = q;
+  doSearch();
+  document.getElementById('mainInput').scrollIntoView({behavior:'smooth'});
+}
+
+const placeholders = {
+  hi:'कुछ भी पूछो किसी भी भाषा में...',
+  en:'Ask anything in any language...',
+  ur:'کوئی بھی سوال کریں...',
+  pa:'ਕੁਝ ਵੀ ਪੁੱਛੋ...',
+  ar:'اسأل أي شيء...',
+  de:'Frag irgendetwas...',
+  es:'Pregunta cualquier cosa...',
+  pt:'Pergunte qualquer coisa...',
+  it:'Chiedi qualsiasi cosa...',
+  ta:'எதையும் கேளுங்கள்...',
+  fr:"Demandez n'importe quoi...",
+  ja:'何でも聞いてください...',
+  zh:'用任何语言问任何问题...',
+  ru:'Спросите что угодно...',
+  ko:'무엇이든 물어보세요...'
+};
+
+function updatePlaceholder() {
+  const lang = document.getElementById('uiLangSel').value;
+  document.getElementById('mainInput').placeholder = placeholders[lang] || placeholders.en;
+}
+
+async function doSearch() {
+  const query = document.getElementById('mainInput').value.trim();
+  if(!query || isLoading) return;
+  lastQuery = query;
+  isLoading = true;
+
+  const btn = document.getElementById('mainSearchBtn');
+  btn.disabled = true;
+  document.getElementById('btnIcon').textContent = '⏳';
+  document.getElementById('btnText').textContent = 'Thinking...';
+
+  const col = document.getElementById('resultsCol');
+  col.innerHTML = `
+    <div class="loading-card">
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="loading-text">🤖 AI soch raha hai...<br><span style="font-size:0.8rem;opacity:0.7;">Please wait...</span></div>
+    </div>
+  `;
+  col.scrollIntoView({behavior:'smooth', block:'start'});
+
+  try {
+    // Call Netlify Function
+    const res = await fetch('/.netlify/functions/search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        query,
+        language: activeLang,
+        accent: activeAccent
+      })
+    });
+
+    if(!res.ok) {
+      const errData = await res.json();
+      throw new Error(errData.message || `Server error: ${res.status}`);
+    }
+
+    const data = await res.json();
+    const answer = data.answer || 'Koi jawab nahi mila.';
+
+    const activePill = document.querySelector('#langPills .pill.active');
+    const langLabel = activePill ? activePill.textContent : '🌍';
+
+    col.innerHTML = `
+      <div class="result-card">
+        <div class="rc-header">
+          <div class="rc-meta">
+            <span class="rc-lang-tag">${langLabel}</span>
+            <span class="rc-query">"${query.substring(0,60)}${query.length>60?'...':''}"</span>
+          </div>
+          <div class="rc-actions">
+            <button class="rc-btn" onclick="copyText()">📋 Copy</button>
+            <button class="rc-btn" onclick="shareResult()">🔗 Share</button>
+          </div>
+        </div>
+        <div class="rc-text" id="answerText">${answer}</div>
+      </div>
+      <div class="translate-row">
+        <div class="tr-label">🔄 Doosri language mein chahiye?</div>
+        <div class="pills-row">
+          <span class="pill" onclick="translateTo('Respond in Hindi (हिंदी).')">🇮🇳 Hindi</span>
+          <span class="pill" onclick="translateTo('Respond in English.')">🇬🇧 English</span>
+          <span class="pill" onclick="translateTo('Respond in Urdu (اردو).')">🇵🇰 Urdu</span>
+          <span class="pill" onclick="translateTo('Respond in Arabic (العربية).')">🇸🇦 Arabic</span>
+          <span class="pill" onclick="translateTo('Respond in Spanish (Español).')">🇪🇸 Spanish</span>
+          <span class="pill" onclick="translateTo('Respond in German (Deutsch).')">🇩🇪 German</span>
+          <span class="pill" onclick="translateTo('Respond in Punjabi (ਪੰਜਾਬੀ).')">🇮🇳 Punjabi</span>
+          <span class="pill" onclick="translateTo('Respond in French (Français).')">🇫🇷 French</span>
+        </div>
+      </div>
+    `;
+
+  } catch(e) {
+    console.error('Search error:', e);
+    col.innerHTML = `
+      <div class="error-card">
+        <div class="error-icon">⚠️</div>
+        <div class="error-title">Kuch Error Aaya!</div>
+        <div class="error-msg">
+          ${getErrorMessage(e.message)}<br><br>
+          <small style="opacity:0.6;">${e.message}</small>
+        </div>
+        <button class="retry-btn" onclick="doSearch()">🔄 Dobara Try Karo</button>
+      </div>
+    `;
+  }
+
+  isLoading = false;
+  btn.disabled = false;
+  document.getElementById('btnIcon').textContent = '🔍';
+  document.getElementById('btnText').textContent = 'Search';
+}
+
+function getErrorMessage(msg) {
+  if(msg.includes('API key')) return '🔑 API Key set nahi hai. Environment variable check karo.';
+  if(msg.includes('fetch') || msg.includes('network') || msg.includes('Network')) return '📶 Internet connection check karo aur dobara try karo.';
+  if(msg.includes('500')) return '🔧 Server mein kuch problem hai. Thodi der baad try karo.';
+  if(msg.includes('400')) return '📝 Query thodi change karke dobara try karo.';
+  return '🔄 Kuch error aaya. Internet check karo aur dobara try karo.';
+}
+
+function copyText() {
+  const t = document.getElementById('answerText')?.innerText;
+  if(t) {
+    navigator.clipboard.writeText(t);
+    document.querySelectorAll('.rc-btn')[0].textContent = '✅ Copied!';
+    setTimeout(()=>document.querySelectorAll('.rc-btn')[0].textContent='📋 Copy', 2000);
+  }
+}
+
+function shareResult() {
+  const url = window.location.href;
+  if(navigator.share) {
+    navigator.share({title:'AI Duniya', text:lastQuery, url});
+  } else {
+    navigator.clipboard.writeText(url);
+    document.querySelectorAll('.rc-btn')[1].textContent = '✅ Copied!';
+    setTimeout(()=>document.querySelectorAll('.rc-btn')[1].textContent='🔗 Share', 2000);
+  }
+}
+
+async function translateTo(lang) {
+  const prevLang = activeLang;
+  activeLang = lang;
+  await doSearch();
+  activeLang = prevLang;
+}
+</script>
+</body>
+</html>

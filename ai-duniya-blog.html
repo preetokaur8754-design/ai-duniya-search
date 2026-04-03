@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Duniya – Best AI Tools in Hindi</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3d;
+    --accent: #7c5cfc;
+    --accent2: #00e5ff;
+    --accent3: #ff6b6b;
+    --text: #f0f0f8;
+    --muted: #8888aa;
+    --glow: rgba(124,92,252,0.3);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow-x: hidden; }
+  body::before { content:''; position:fixed; inset:0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:1000; opacity:0.4; }
+  nav { display:flex; align-items:center; justify-content:space-between; padding: 20px 5%; border-bottom: 1px solid var(--border); position:sticky; top:0; background: rgba(10,10,15,0.85); backdrop-filter: blur(20px); z-index:100; }
+  .logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.5rem; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; letter-spacing:-1px; }
+  .logo span { color: var(--accent3); -webkit-text-fill-color: var(--accent3); }
+  nav ul { display:flex; gap:32px; list-style:none; }
+  nav ul li a { color:var(--muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s; }
+  nav ul li a:hover { color:var(--text); }
+  .nav-cta { background: var(--accent); color:#fff !important; padding:8px 20px; border-radius:100px; font-weight:600 !important; box-shadow: 0 0 20px var(--glow); }
+  .nav-cta:hover { background:#6a4ae8 !important; }
+  .hero { padding: 100px 5% 80px; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; position:relative; overflow:hidden; }
+  .hero::after { content:''; position:absolute; width:600px; height:600px; background: radial-gradient(circle, rgba(124,92,252,0.15) 0%, transparent 70%); top:-100px; right:-100px; pointer-events:none; }
+  .hero-tag { display:inline-flex; align-items:center; gap:8px; background: rgba(124,92,252,0.1); border:1px solid rgba(124,92,252,0.3); padding:6px 14px; border-radius:100px; font-size:0.8rem; color:var(--accent); margin-bottom:24px; animation: fadeInUp 0.6s ease forwards; }
+  .hero-tag::before { content:''; width:6px; height:6px; background:var(--accent); border-radius:50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{ opacity:1; transform:scale(1); } 50%{ opacity:0.5; transform:scale(1.5); } }
+  .hero h1 { font-family:'Syne',sans-serif; font-size:clamp(2.5rem,5vw,4rem); font-weight:800; line-height:1.1; margin-bottom:20px; animation: fadeInUp 0.7s 0.1s ease both; }
+  .hero h1 em { font-style:normal; font-family:'Instrument Serif',serif; background: linear-gradient(135deg,var(--accent2),var(--accent)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+  .hero p { color:var(--muted); font-size:1.1rem; line-height:1.7; margin-bottom:36px; animation: fadeInUp 0.7s 0.2s ease both; }
+  .hero-btns { display:flex; gap:16px; flex-wrap:wrap; animation: fadeInUp 0.7s 0.3s ease both; }
+  .btn-primary { background: linear-gradient(135deg,var(--accent),#5a3cdc); color:#fff; padding:14px 28px; border-radius:12px; text-decoration:none; font-weight:600; font-size:0.95rem; box-shadow:0 8px 32px var(--glow); transition:all 0.2s; display:inline-flex; align-items:center; gap:8px; }
+  .btn-primary:hover { transform:translateY(-2px); }
+  .btn-secondary { color:var(--text); padding:14px 28px; border:1px solid var(--border); border-radius:12px; text-decoration:none; font-weight:500; font-size:0.95rem; transition:all 0.2s; background:var(--card); }
+  .btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+  .hero-visual { position:relative; height:420px; animation: fadeInRight 0.8s 0.3s ease both; }
+  .float-card { position:absolute; background:var(--card); border:1px solid var(--border); border-radius:20px; padding:20px; }
+  .float-card:nth-child(1) { top:0; left:10%; width:260px; animation: float 4s ease-in-out infinite; box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+  .float-card:nth-child(2) { top:140px; right:0; width:220px; animation: float 4s 1s ease-in-out infinite; box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+  .float-card:nth-child(3) { bottom:20px; left:5%; width:280px; animation: float 4s 2s ease-in-out infinite; box-shadow:0 20px 60px rgba(0,0,0,0.4); }
+  @keyframes float { 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-12px); } }
+  .fc-icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin-bottom:12px; }
+  .fc-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:4px; }
+  .fc-desc { font-size:0.8rem; color:var(--muted); line-height:1.4; }
+  .fc-badge { display:inline-block; margin-top:10px; font-size:0.7rem; padding:3px 10px; border-radius:100px; font-weight:600; }
+  .badge-green { background:rgba(0,230,100,0.15); color:#00e664; }
+  .badge-blue { background:rgba(0,229,255,0.15); color:var(--accent2); }
+  .badge-purple { background:rgba(124,92,252,0.15); color:var(--accent); }
+  @keyframes fadeInUp { from{ opacity:0; transform:translateY(30px); } to{ opacity:1; transform:translateY(0); } }
+  @keyframes fadeInRight { from{ opacity:0; transform:translateX(30px); } to{ opacity:1; transform:translateX(0); } }
+  .stats-bar { display:flex; justify-content:center; gap:0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); background:var(--surface); }
+  .stat-item { flex:1; max-width:220px; padding:28px 20px; text-align:center; border-right:1px solid var(--border); }
+  .stat-item:last-child { border-right:none; }
+  .stat-num { font-family:'Syne',sans-serif; font-size:2rem; font-weight:800; color:var(--accent); display:block; margin-bottom:4px; }
+  .stat-label { font-size:0.82rem; color:var(--muted); }
+  section { padding:80px 5%; }
+  .section-header { text-align:center; margin-bottom:56px; }
+  .section-tag { font-size:0.75rem; font-weight:600; letter-spacing:2px; text-transform:uppercase; color:var(--accent); margin-bottom:12px; display:block; }
+  .section-title { font-family:'Syne',sans-serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:800; line-height:1.2; }
+  .section-title em { font-style:normal; font-family:'Instrument Serif',serif; color:var(--accent2); }
+  .section-sub { color:var(--muted); margin-top:12px; font-size:1rem; line-height:1.6; }
+  .tools-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px,1fr)); gap:24px; }
+  .tool-card { background:var(--card); border:1px solid var(--border); border-radius:20px; padding:28px; transition:all 0.3s; cursor:pointer; position:relative; overflow:hidden; }
+  .tool-card::before { content:''; position:absolute; inset:0; border-radius:20px; background:linear-gradient(135deg,var(--accent),transparent); opacity:0; transition:opacity 0.3s; }
+  .tool-card:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .tool-card:hover::before { opacity:0.05; }
+  .tc-header { display:flex; align-items:center; gap:14px; margin-bottom:16px; }
+  .tc-icon { width:52px; height:52px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; flex-shrink:0; }
+  .tc-name { font-family:'Syne',sans-serif; font-weight:700; font-size:1.1rem; }
+  .tc-category { font-size:0.75rem; color:var(--muted); margin-top:2px; }
+  .tc-desc { color:var(--muted); font-size:0.9rem; line-height:1.6; margin-bottom:20px; }
+  .tc-footer { display:flex; align-items:center; justify-content:space-between; }
+  .tc-rating { display:flex; align-items:center; gap:6px; font-size:0.85rem; }
+  .stars { color:#ffd700; letter-spacing:1px; }
+  .tc-link { color:var(--accent); font-size:0.85rem; font-weight:600; text-decoration:none; display:flex; align-items:center; gap:4px; transition:gap 0.2s; }
+  .tc-link:hover { gap:8px; }
+  .categories { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:48px; }
+  .chip { padding:8px 18px; border-radius:100px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:0.85rem; cursor:pointer; transition:all 0.2s; font-weight:500; }
+  .chip:hover, .chip.active { border-color:var(--accent); color:var(--accent); background:rgba(124,92,252,0.1); }
+  .blog-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:24px; }
+  .blog-card { background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; transition:all 0.3s; cursor:pointer; }
+  .blog-card:hover { transform:translateY(-4px); border-color:var(--accent); }
+  .blog-img { height:200px; display:flex; align-items:center; justify-content:center; font-size:3rem; }
+  .blog-card:nth-child(1) .blog-img { height:240px; font-size:4rem; }
+  .blog-body { padding:24px; }
+  .blog-tag { font-size:0.72rem; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:10px; display:inline-block; padding:3px 10px; border-radius:100px; }
+  .blog-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; line-height:1.4; margin-bottom:10px; }
+  .blog-card:nth-child(1) .blog-title { font-size:1.25rem; }
+  .blog-meta { display:flex; align-items:center; gap:12px; font-size:0.78rem; color:var(--muted); margin-top:16px; }
+  .blog-author { display:flex; align-items:center; gap:6px; }
+  .avatar { width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.7rem; font-weight:700; color:#fff; }
+  .newsletter { background: linear-gradient(135deg, rgba(124,92,252,0.15), rgba(0,229,255,0.05)); border:1px solid rgba(124,92,252,0.3); border-radius:28px; padding:60px; text-align:center; position:relative; overflow:hidden; }
+  .newsletter::before { content:''; position:absolute; top:-80px; left:50%; transform:translateX(-50%); width:300px; height:300px; background: radial-gradient(circle, rgba(124,92,252,0.2), transparent 70%); pointer-events:none; }
+  .nl-title { font-family:'Syne',sans-serif; font-weight:800; font-size:clamp(1.8rem,3vw,2.4rem); margin-bottom:12px; }
+  .nl-sub { color:var(--muted); margin-bottom:32px; font-size:1rem; }
+  .nl-form { display:flex; gap:12px; max-width:480px; margin:0 auto; }
+  .nl-input { flex:1; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 18px; color:var(--text); font-size:0.95rem; font-family:'DM Sans',sans-serif; outline:none; transition:border 0.2s; }
+  .nl-input:focus { border-color:var(--accent); }
+  .nl-input::placeholder { color:var(--muted); }
+  .nl-btn { background:var(--accent); color:#fff; border:none; padding:14px 24px; border-radius:12px; font-weight:600; font-family:'DM Sans',sans-serif; cursor:pointer; white-space:nowrap; transition:all 0.2s; box-shadow:0 8px 24px var(--glow); }
+  .nl-btn:hover { background:#6a4ae8; transform:translateY(-1px); }
+  footer { border-top:1px solid var(--border); padding:48px 5% 32px; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:48px; margin-bottom:40px; }
+  .footer-brand p { color:var(--muted); font-size:0.9rem; line-height:1.6; margin-top:12px; }
+  .footer-col h4 { font-family:'Syne',sans-serif; font-weight:700; font-size:0.9rem; margin-bottom:16px; color:var(--text); }
+  .footer-col ul { list-style:none; }
+  .footer-col ul li { margin-bottom:10px; }
+  .footer-col ul li a { color:var(--muted); text-decoration:none; font-size:0.88rem; transition:color 0.2s; }
+  .footer-col ul li a:hover { color:var(--text); }
+  .footer-bottom { border-top:1px solid var(--border); padding-top:24px; display:flex; justify-content:space-between; align-items:center; color:var(--muted); font-size:0.82rem; }
+  .social-links { display:flex; gap:12px; }
+  .social-link { width:36px; height:36px; border-radius:10px; background:var(--card); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:1rem; transition:all 0.2s; }
+  .social-link:hover { border-color:var(--accent); transform:translateY(-2px); }
+  @media(max-width:900px) { .hero { grid-template-columns:1fr; } .hero-visual { display:none; } .blog-grid { grid-template-columns:1fr; } .footer-grid { grid-template-columns:1fr 1fr; } nav ul { display:none; } .stats-bar { flex-wrap:wrap; } .stat-item { min-width:150px; } .nl-form { flex-direction:column; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">AI<span>•</span>Duniya</div>
+  <ul>
+    <li><a href="#">Tools</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#">Reviews</a></li>
+    <li><a href="#" class="nav-cta">Subscribe</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">🚀 2026 ke Best AI Tools</div>
+    <h1>Apni Zindagi Ko<br><em>Smarter</em> Banao<br>AI Se</h1>
+    <p>ChatGPT se lekar image AI tak — har AI tool ki honest review, Hindi mein. Free aur paid, sab kuch ek jagah.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">🔍 Tools Explore Karo</a>
+      <a href="#" class="btn-secondary">📰 Blog Padho</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="float-card">
+      <div class="fc-icon" style="background:rgba(0,229,255,0.1);">🤖</div>
+      <div class="fc-title">ChatGPT-4o</div>
+      <div class="fc-desc">Duniya ka #1 AI chatbot. Har sawaal ka jawab seconds mein.</div>
+      <span class="fc-badge badge-green">⭐ 4.9/5</span>
+    </div>
+    <div class="float-card">
+      <div class="fc-icon" style="background:rgba(124,92,252,0.1);">🎨</div>
+      <div class="fc-title">Midjourney</div>
+      <div class="fc-desc">Text se stunning images banao instantly.</div>
+      <span class="fc-badge badge-purple">🔥 Trending</span>
+    </div>
+    <div class="float-card">
+      <div class="fc-icon" style="background:rgba(255,107,107,0.1);">✍️</div>
+      <div class="fc-title">Jasper AI</div>
+      <div class="fc-desc">Blogs, ads, social media content — sab kuch AI se likho instantly.</div>
+      <span class="fc-badge badge-blue">💰 Affiliate Available</span>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">150+</span><span class="stat-label">AI Tools Reviewed</span></div>
+  <div class="stat-item"><span class="stat-num">50K+</span><span class="stat-label">Monthly Readers</span></div>
+  <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Hindi Mein</span></div>
+  <div class="stat-item"><span class="stat-num">Free</span><span class="stat-label">Padho, Sikho</span></div>
+</div>
+
+<section>
+  <div class="section-header">
+    <span class="section-tag">🛠️ Top Picks</span>
+    <h2 class="section-title">Is Hafte Ke <em>Best Tools</em></h2>
+    <p class="section-sub">Personally test kiye, honest review ke saath</p>
+  </div>
+  <div class="categories">
+    <span class="chip active">Sab</span>
+    <span class="chip">✍️ Writing</span>
+    <span class="chip">🎨 Image</span>
+    <span class="chip">🎥 Video</span>
+    <span class="chip">💬 Chatbot</span>
+    <span class="chip">📊 Business</span>
+    <span class="chip">🎵 Audio</span>
+    <span class="chip">💻 Coding</span>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tc-header">
+        <div class="tc-icon" style="background:rgba(16,185,129,0.15);">🤖</div>
+        <div><div class="tc-name">ChatGPT</div><div class="tc-category">Chatbot · OpenAI</div></div>
+      </div>
+      <p class="tc-desc">Duniya ka sabse popular AI assistant. Likhne se coding tak, har kaam kar sakta hai. Free plan bhi available hai.</p>
+      <div class="tc-footer">
+        <div class="tc-rating"><span class="stars">★★★★★</span> 4.9</div>
+        <a href="#" class="tc-link">Review Padho →</a>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-header">
+        <div class="tc-icon" style="background:rgba(124,92,252,0.15);">🎨</div>
+        <div><div class="tc-name">Midjourney</div><div class="tc-category">Image AI · Midjourney Inc.</div></div>
+      </div>
+      <p class="tc-desc">Text likhkar professional-level art aur photos banao. Social media ke liye best choice hai abhi.</p>
+      <div class="tc-footer">
+        <div class="tc-rating"><span class="stars">★★★★★</span> 4.8</div>
+        <a href="#" class="tc-link">Review Padho →</a>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-header">
+        <div class="tc-icon" style="background:rgba(0,229,255,0.1);">✍️</div>
+        <div><div class="tc-name">Jasper AI</div><div class="tc-category">Writing · Jasper</div></div>
+      </div>
+      <p class="tc-desc">Blog posts, emails, ads sab kuch AI se likho. 30% affiliate commission milti hai — earning bhi hoti hai!</p>
+      <div class="tc-footer">
+        <div class="tc-rating"><span class="stars">★★★★☆</span> 4.6</div>
+        <a href="#" class="tc-link">Review Padho →</a>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-header">
+        <div class="tc-icon" style="background:rgba(255,165,0,0.1);">🎥</div>
+        <div><div class="tc-name">Runway ML</div><div class="tc-category">Video AI · Runway</div></div>
+      </div>
+      <p class="tc-desc">Sirf ek photo se poori video banao. YouTube creators ke liye game-changer. 2026 ka hottest tool.</p>
+      <div class="tc-footer">
+        <div class="tc-rating"><span class="stars">★★★★★</span> 4.7</div>
+        <a href="#" class="tc-link">Review Padho →</a>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-header">
+        <div class="tc-icon" style="background:rgba(255,107,107,0.1);">🎵</div>
+        <div><div class="tc-name">ElevenLabs</div><div class="tc-category">Voice AI · ElevenLabs</div></div>
+      </div>
+      <p class="tc-desc">Text likhkar natural-sounding voice banao — Hindi mein bhi! Podcasts aur audiobooks ke liye perfect.</p>
+      <div class="tc-footer">
+        <div class="tc-rating"><span class="stars">★★★★★</span> 4.8</div>
+        <a href="#" class="tc-link">Review Padho →</a>
+      </div>
+    </div>
+    <div class="tool-card">
+      <div class="tc-header">
+        <div class="tc-icon" style="background:rgba(52,211,153,0.1);">💻</div>
+        <div><div class="tc-name">GitHub Copilot</div><div class="tc-category">Coding AI · GitHub</div></div>
+      </div>
+      <p class="tc-desc">Developers ke liye best AI tool. Code automatically suggest karta hai — 55% faster coding possible hai!</p>
+      <div class="tc-footer">
+        <div class="tc-rating"><span class="stars">★★★★★</span> 4.9</div>
+        <a href="#" class="tc-link">Review Padho →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--surface); margin:0; padding:80px 5%;">
+  <div class="section-header">
+    <span class="section-tag">📰 Latest</span>
+    <h2 class="section-title">Naye <em>Articles</em></h2>
+    <p class="section-sub">AI ki duniya ke sabse taze updates, aapki bhasha mein</p>
+  </div>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-img" style="background:linear-gradient(135deg,rgba(124,92,252,0.3),rgba(0,229,255,0.2));">🤖</div>
+      <div class="blog-body">
+        <span class="blog-tag" style="background:rgba(124,92,252,0.15);color:var(--accent);">Guide</span>
+        <div class="blog-title">2026 Mein ChatGPT Se Paise Kaise Kamayein — Complete Hindi Guide</div>
+        <p style="color:var(--muted);font-size:0.85rem;line-height:1.6;">Freelancing se lekar content creation tak, ChatGPT se earning ke 10 proven tarike...</p>
+        <div class="blog-meta">
+          <div class="blog-author"><div class="avatar" style="background:var(--accent);">R</div> Rahul Sharma</div>
+          <span>•</span><span>March 20, 2026</span><span>•</span><span>8 min read</span>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img" style="background:linear-gradient(135deg,rgba(255,107,107,0.3),rgba(255,165,0,0.2));">🎨</div>
+      <div class="blog-body">
+        <span class="blog-tag" style="background:rgba(255,107,107,0.15);color:var(--accent3);">Review</span>
+        <div class="blog-title">Midjourney v7 Review: Kya Yeh Sach Mein Best Hai?</div>
+        <div class="blog-meta">
+          <div class="blog-author"><div class="avatar" style="background:var(--accent3);">P</div> Priya</div>
+          <span>•</span><span>5 min</span>
+        </div>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img" style="background:linear-gradient(135deg,rgba(0,229,255,0.2),rgba(52,211,153,0.2));">💰</div>
+      <div class="blog-body">
+        <span class="blog-tag" style="background:rgba(0,229,255,0.15);color:var(--accent2);">Earning</span>
+        <div class="blog-title">Top 5 AI Affiliate Programs Jo India Mein Best Paisa Dete Hain</div>
+        <div class="blog-meta">
+          <div class="blog-author"><div class="avatar" style="background:var(--accent2);color:#000;">A</div> Amit</div>
+          <span>•</span><span>6 min</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="newsletter">
+    <h2 class="nl-title">📬 Free Newsletter Join Karo</h2>
+    <p class="nl-sub">Har week naye AI tools, tips aur earning ideas — seedha inbox mein</p>
+    <div class="nl-form">
+      <input type="email" class="nl-input" placeholder="aapka@email.com">
+      <button class="nl-btn">Subscribe Karo 🚀</button>
+    </div>
+    <p style="color:var(--muted);font-size:0.8rem;margin-top:16px;">10,000+ readers already join kar chuke hain. Spam nahi karte, promise! 🤝</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="font-size:1.3rem;">AI<span>•</span>Duniya</div>
+      <p>India ka #1 Hindi AI Tools blog. Honest reviews, practical guides aur latest AI news — bilkul free.</p>
+      <div class="social-links" style="margin-top:20px;">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">🐦</a>
+        <a href="#" class="social-link">📸</a>
+        <a href="#" class="social-link">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <ul><li><a href="#">Chatbots</a></li><li><a href="#">Image AI</a></li><li><a href="#">Video AI</a></li><li><a href="#">Writing AI</a></li><li><a href="#">Coding AI</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Blog</h4>
+      <ul><li><a href="#">Tutorials</a></li><li><a href="#">Reviews</a></li><li><a href="#">Comparisons</a></li><li><a href="#">Earning Tips</a></li><li><a href="#">News</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul><li><a href="#">About Us</a></li><li><a href="#">Contact</a></li><li><a href="#">Advertise</a></li><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 AI Duniya. All rights reserved. Made with ❤️ in India.</span>
+    <span>🇮🇳 Hindi Mein, Dil Se</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+  document.querySelector('.nl-btn').addEventListener('click', function() {
+    const input = document.querySelector('.nl-input');
+    if(input.value) {
+      this.textContent = '✅ Subscribed!';
+      this.style.background = '#10b981';
+      input.value = '';
+    } else {
+      input.style.borderColor = 'var(--accent3)';
+      setTimeout(() => input.style.borderColor = 'var(--border)', 1500);
+    }
+  });
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.tool-card, .blog-card').forEach(el => {
+    el.style.opacity='0'; el.style.transform='translateY(20px)';
+    el.style.transition='opacity 0.5s ease, transform 0.5s ease, border-color 0.3s';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
